@@ -1,0 +1,12 @@
+-- require("colorscheme")
+require("options")
+require("keymaps")
+require("autocmds")
+require("plugins")
+-- require("statusline")
+require("formatting")
+require("lsp")
+
+vim.cmd([[ colorscheme monolith-nord ]])
+-- vim.cmd("hi StatusLine guibg=NONE")
+require("transparent").enable()
