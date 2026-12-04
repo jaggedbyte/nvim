@@ -31,6 +31,7 @@ require("vim._core.ui2").enable({
 	},
 })
 
+vim.o.syntax = "enable"
 set.number = true
 set.relativenumber = true
 set.cursorline = false
@@ -38,6 +39,8 @@ set.wrap = false
 set.scrolloff = 10
 set.sidescrolloff = 8
 set.textwidth = 80
+-- set.virtualedit = "all"
+set.linebreak = true
 set.tabstop = 4
 set.shiftwidth = 4
 set.expandtab = true
@@ -56,9 +59,9 @@ set.winborder = "rounded"
 set.splitbelow = true
 set.splitright = true
 set.showmatch = false
-set.signcolumn = "yes"
+set.signcolumn = "no"
 set.matchtime = 2
-set.laststatus = 3
+set.laststatus = 2
 set.completeopt = "menuone,noinsert,popup,noselect"
 set.showmode = false
 set.pumheight = 10
@@ -69,13 +72,23 @@ set.concealcursor = ""
 set.lazyredraw = true
 set.synmaxcol = 300
 set.backup = false
+set.numberwidth = 4
 -- set.listchars = "tab: ,multispace:| "
+set.showbreak = "󱞩"
 set.listchars = "space:,tab:  ,multispace: ,eol:$"
 set.inccommand = "split"
 set.list = false
 set.writebackup = false
 set.swapfile = false
-set.undodir = vim.fn.expand("$XDG_CACHE_HOME/vim/undodir")
+
+local undodir = vim.fn.expand("$XDG_CACHE_HOME/vim/undodir")
+if
+    vim.fn.isdirectory(undodir) == 0
+then
+    vim.fn.mkdir(undodir, "p")
+end
+
+set.undodir = undodir
 set.updatetime = 300
 set.timeoutlen = 500
 set.ttimeoutlen = 0
@@ -85,9 +98,9 @@ set.hidden = true
 set.errorbells = false
 set.backspace = "indent,eol,start"
 set.autochdir = false
-set.iskeyword:append("-")
+-- set.iskeyword:append("-")
 set.path:append("**")
-set.selection = "exclusive"
+set.selection = "inclusive"
 set.mouse = "a"
 set.clipboard = "unnamedplus"
 set.modifiable = true

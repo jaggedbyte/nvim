@@ -1,11 +1,5 @@
--- monolith.lua
--- A minimal high-contrast dark theme for Neovim.
--- Philosophy: everything is stone. Only keywords, strings, and comments emerge.
-
 vim.cmd("highlight clear")
-if vim.fn.exists("syntax_on") then
-	vim.cmd("syntax reset")
-end
+vim.cmd("syntax reset")
 
 vim.g.colors_name = "monolith"
 vim.o.background = "dark"
@@ -14,47 +8,58 @@ local hi = function(group, opts)
 	vim.api.nvim_set_hl(0, group, opts)
 end
 
--- ── Palette ───────────────────────────────────────────────────────────────────
--- All tones are desaturated. No hue is vivid — contrast comes from luminance.
 local p = {
-	bg = "#181818", -- near-black canvas
-	bg_subtle = "#191919", -- slightly lifted surface (statusline, float bg)
-	bg_select = "#222222", -- visual selection, cursor line
-	border = "#2a2a2a", -- splits, borders, column rules
-	fg_dim = "#3d3d3d", -- line numbers, fold markers, non-text
-	fg_mute = "#666666", -- inactive / secondary UI chrome
-	fg_base = "#c0c0c0", -- plain code — identifiers, operators, punctuation
-	fg_bright = "#e8e8e8", -- brightest neutral — used sparingly
-	-- keyword    = "#a8b8d0", -- desaturated steel-blue  → keywords, control flow
-	keyword = "#7E9BC4", -- desaturated steel-blue  → keywords, control flow
-	-- string     = "#9db89a", -- desaturated sage-green  → string literals
-	string = "#8FA876", -- desaturated sage-green  → string literals
-	comment = "#5a5a5a", -- mid-grey, clearly below fg_base → comments
-    type = "#A98BB0",
-	-- type = "#95a99f", -- desaturated sage-grey   → types, constants (tsoding)
-    -- type = "#96a6c8"
+	bg = "#1e1f22",
+	bg_subtle = "#222327",   -- floats, statusline
+	bg_select = "#2a2b30",   -- cursorline, pmenu selection
+	bg_raised = "#2a2b30",   -- lualine section b
+	bg_visual = "#33425a",
+	border = "#33353a",
+	fg_dim = "#474747",
+	fg_mute = "#6c6c6c",
+	fg_base = "#c0c0c0",
+	fg_bright = "#e8e8e8",
+	keyword = "#7C9CBF",
+	string = "#a3be8c",
+	comment = "#646464",
 }
 
--- ── Editor Chrome ─────────────────────────────────────────────────────────────
-hi("Normal", { fg = p.fg_base, bg = p.bg }) -- p.bg
-hi("NormalNC", { fg = p.fg_base, bg = p.bg }) -- p.bg
-hi("NormalFloat", { fg = p.fg_base, bg = p.bg_subtle }) -- p.bg_subtle
-hi("FloatBorder", { fg = p.keyword, bg = p.bg_subtle }) -- p.bg_subtle
-hi("FloatTitle", { fg = p.fg_mute, bg = p.bg_subtle }) -- p.bg_subtle
--- hi("Cursor", { fg = p.bg, bg = p.keyword })
--- hi("CursorIM", { fg = p.bg, bg = p.keyword })
--- hi("TermCursor", { fg = p.bg, bg = p.keyword })
+-- local p = {
+-- 	bg = "#181818",
+-- 	bg_subtle = "#191919",
+--     bg_select = "#222222",  
+-- 	bg_raised = "#242424",  
+-- 	bg_visual = "#2f3b4f",
+-- 	border = "#2a2a2a",
+-- 	fg_dim = "#3d3d3d",
+-- 	fg_mute = "#666666",
+-- 	fg_base = "#c0c0c0",
+-- 	fg_bright = "#e8e8e8",
+-- 	keyword = "#7C9CBF",
+-- 	string = "#a3be8c",
+-- 	comment = "#5a5a5a",
+-- }
+--
+hi("Normal", { fg = p.fg_base, bg = p.bg })
+hi("NormalNC", { fg = p.fg_base, bg = p.bg })
+hi("NormalFloat", { fg = p.fg_base, bg = p.bg_subtle })
+hi("FloatBorder", { fg = p.border, bg = p.bg_subtle })
+hi("FloatTitle", { fg = p.fg_mute, bg = p.bg_subtle })
+
+hi("Cursor", { fg = p.bg, bg = p.fg_bright })
+hi("CursorIM", { fg = p.bg, bg = p.fg_bright })
+hi("TermCursor", { fg = p.bg, bg = p.fg_bright })
 hi("CursorLine", { bg = p.bg_select })
 hi("CursorColumn", { bg = p.bg_select })
 hi("CursorLineNr", { fg = p.keyword, bg = p.bg_select, bold = true })
 
--- Changed column backgrounds from "None" to explicit p.bg for solid framing
-hi("LineNr", { fg = p.keyword, bg = p.bg }) --- p.bg
-hi("LineNrAbove", { fg = p.fg_dim, bg = p.bg }) --- p.bg
-hi("LineNrBelow", { fg = p.fg_dim, bg = p.bg }) --- p.bg
-hi("SignColumn", { fg = p.fg_dim, bg = p.bg }) --- p.bg
-hi("FoldColumn", { fg = p.fg_dim, bg = p.bg }) --- p.bg
-hi("Folded", { fg = p.fg_mute, bg = p.bg_subtle }) --- p.bg_subtle
+hi("LineNr", { fg = p.keyword, bg = p.bg })
+hi("LineNrAbove", { fg = p.fg_dim, bg = p.bg })
+
+hi("LineNrBelow", { fg = p.fg_dim, bg = p.bg })
+hi("SignColumn", { fg = p.fg_dim, bg = p.bg })
+hi("FoldColumn", { fg = p.fg_dim, bg = p.bg })
+hi("Folded", { fg = p.fg_mute, bg = p.bg_subtle })
 
 hi("StatusLine", { fg = p.fg_mute, bg = p.bg_subtle })
 hi("StatusLineNC", { fg = p.fg_dim, bg = p.bg_subtle })
@@ -76,8 +81,8 @@ hi("PmenuKindSel", { fg = p.fg_mute, bg = p.bg_select })
 hi("PmenuExtra", { fg = p.fg_dim, bg = p.bg_subtle })
 hi("PmenuExtraSel", { fg = p.fg_dim, bg = p.bg_select })
 
-hi("Visual", { bg = p.bg_select })
-hi("VisualNOS", { bg = p.bg_select })
+hi("Visual", { bg = p.bg_visual })
+hi("VisualNOS", { bg = p.bg_visual })
 hi("Search", { fg = p.bg, bg = p.fg_mute })
 hi("IncSearch", { fg = p.bg, bg = p.fg_bright, bold = true })
 hi("CurSearch", { fg = p.bg, bg = p.fg_bright, bold = true })
@@ -116,7 +121,6 @@ hi("SpellLocal", { undercurl = true, sp = p.fg_dim })
 hi("QuickFixLine", { bg = p.bg_select })
 hi("qfLineNr", { fg = p.fg_mute })
 
--- ── Syntax — the three highlighted groups ────────────────────────────────────
 hi("Keyword", { fg = p.keyword, bold = true })
 hi("Statement", { fg = p.keyword, bold = true })
 hi("Conditional", { fg = p.keyword, bold = true })
@@ -129,15 +133,15 @@ hi("Define", { fg = p.keyword, bold = true })
 hi("Macro", { fg = p.keyword, bold = true })
 hi("PreProc", { fg = p.keyword, bold = true })
 hi("PreCondit", { fg = p.keyword, bold = true })
-hi("StorageClass", { fg = p.type, bold = true })
-hi("Structure", { fg = p.type, bold = true })
-hi("Typedef", { fg = p.type, bold = true })
-hi("Type", { fg = p.type, bold = true })
-hi("Boolean", { fg = p.fg_mute, bold = true })
+hi("StorageClass", { fg = p.keyword, bold = true })
+hi("Structure", { fg = p.keyword, bold = true })
+hi("Typedef", { fg = p.keyword, bold = true })
+hi("Type", { fg = p.keyword, bold = true })
+hi("Boolean", { fg = p.keyword, bold = true })
 
 hi("String", { fg = p.string })
 hi("Character", { fg = p.string })
-hi("Number", { fg = p.fg_mute })
+hi("Number", { fg = p.fg_base })
 hi("Float", { fg = p.fg_base })
 hi("SpecialChar", { fg = p.string })
 
@@ -147,7 +151,7 @@ hi("Todo", { fg = p.fg_mute, bg = p.bg_subtle, bold = true })
 
 hi("Identifier", { fg = p.fg_base })
 hi("Function", { fg = p.fg_base })
-hi("Constant", { fg = p.type })
+hi("Constant", { fg = p.fg_base })
 hi("Special", { fg = p.fg_base })
 hi("Delimiter", { fg = p.fg_base })
 hi("Tag", { fg = p.fg_base })
@@ -156,7 +160,6 @@ hi("Underlined", { underline = true })
 hi("Ignore", { fg = p.fg_dim })
 hi("Error", { fg = p.fg_bright, bold = true, underline = true })
 
--- ── Treesitter ────────────────────────────────────────────────────────────────
 hi("@keyword", { fg = p.keyword, bold = true })
 hi("@keyword.import", { fg = p.keyword, bold = true })
 hi("@keyword.operator", { fg = p.fg_base })
@@ -164,7 +167,7 @@ hi("@keyword.return", { fg = p.keyword, bold = true })
 hi("@keyword.conditional", { fg = p.keyword, bold = true })
 hi("@keyword.repeat", { fg = p.keyword, bold = true })
 hi("@keyword.exception", { fg = p.keyword, bold = true })
-hi("@keyword.type", { fg = p.type, bold = true })
+hi("@keyword.type", { fg = p.keyword, bold = true })
 hi("@keyword.modifier", { fg = p.keyword, bold = true })
 hi("@keyword.coroutine", { fg = p.keyword, bold = true })
 hi("@keyword.function", { fg = p.keyword, bold = true })
@@ -173,9 +176,9 @@ hi("@conditional", { fg = p.keyword, bold = true })
 hi("@repeat", { fg = p.keyword, bold = true })
 hi("@include", { fg = p.keyword, bold = true })
 hi("@exception", { fg = p.keyword, bold = true })
-hi("@type.builtin", { fg = p.type, bold = true })
-hi("@type", { fg = p.type, bold = true })
-hi("@storageclass", { fg = p.type, bold = true })
+hi("@type.builtin", { fg = p.keyword, bold = true })
+hi("@type", { fg = p.keyword, bold = true })
+hi("@storageclass", { fg = p.keyword, bold = true })
 hi("@attribute", { fg = p.keyword, bold = true })
 hi("@attribute.builtin", { fg = p.keyword, bold = true })
 
@@ -200,9 +203,9 @@ hi("@variable", { fg = p.fg_base })
 hi("@variable.builtin", { fg = p.fg_base })
 hi("@variable.parameter", { fg = p.fg_base })
 hi("@variable.member", { fg = p.fg_base })
-hi("@constant", { fg = p.type })
-hi("@constant.builtin", { fg = p.type })
-hi("@constant.macro", { fg = p.type })
+hi("@constant", { fg = p.fg_base })
+hi("@constant.builtin", { fg = p.fg_base })
+hi("@constant.macro", { fg = p.fg_base })
 hi("@function", { fg = p.fg_base })
 hi("@function.builtin", { fg = p.fg_base })
 hi("@function.macro", { fg = p.fg_base })
@@ -210,10 +213,10 @@ hi("@function.call", { fg = p.fg_base })
 hi("@function.method", { fg = p.fg_base })
 hi("@function.method.call", { fg = p.fg_base })
 hi("@constructor", { fg = p.fg_base })
-hi("@type.qualifier", { fg = p.type, bold = true })
-hi("@number", { fg = p.fg_mute })
-hi("@number.float", { fg = p.fg_mute })
-hi("@boolean", { fg = p.fg_mute, bold = true })
+hi("@type.qualifier", { fg = p.keyword, bold = true })
+hi("@number", { fg = p.fg_base })
+hi("@number.float", { fg = p.fg_base })
+hi("@boolean", { fg = p.keyword, bold = true })
 hi("@operator", { fg = p.fg_base })
 hi("@punctuation.bracket", { fg = p.fg_base })
 hi("@punctuation.delimiter", { fg = p.fg_base })
@@ -241,7 +244,6 @@ hi("@text.uri", { fg = p.fg_mute, underline = true })
 hi("@text.reference", { fg = p.fg_base })
 hi("@text.literal", { link = "String" })
 
--- ── LSP Semantic Tokens ───────────────────────────────────────────────────────
 hi("@lsp.type.keyword", { fg = p.keyword, bold = true })
 hi("@lsp.type.string", { link = "String" })
 hi("@lsp.type.comment", { link = "Comment" })
@@ -251,21 +253,20 @@ hi("@lsp.type.parameter", { fg = p.fg_base })
 hi("@lsp.type.property", { fg = p.fg_base })
 hi("@lsp.type.function", { fg = p.fg_base })
 hi("@lsp.type.method", { fg = p.fg_base })
-hi("@lsp.type.macro", { fg = p.type, bold = true })
-hi("@lsp.type.namespace", { fg = p.type, bold = true })
-hi("@lsp.type.type", { fg = p.type, bold = true })
-hi("@lsp.type.typeParameter", { fg = p.type, bold = true })
-hi("@lsp.type.struct", { fg = p.type, bold = true })
-hi("@lsp.type.enum", { fg = p.type, bold = true })
-hi("@lsp.type.enumMember", { fg = p.type, bold = true })
-hi("@lsp.type.interface", { fg = p.type, bold = true })
-hi("@lsp.type.class", { fg = p.type, bold = true })
+hi("@lsp.type.macro", { fg = p.keyword, bold = true })
+hi("@lsp.type.namespace", { fg = p.keyword, bold = true })
+hi("@lsp.type.type", { fg = p.keyword, bold = true })
+hi("@lsp.type.typeParameter", { fg = p.keyword, bold = true })
+hi("@lsp.type.struct", { fg = p.keyword, bold = true })
+hi("@lsp.type.enum", { fg = p.keyword, bold = true })
+hi("@lsp.type.enumMember", { fg = p.keyword, bold = true })
+hi("@lsp.type.interface", { fg = p.keyword, bold = true })
+hi("@lsp.type.class", { fg = p.keyword, bold = true })
 hi("@lsp.type.decorator", { fg = p.keyword, bold = true })
 hi("@lsp.type.operator", { fg = p.fg_base })
 hi("@lsp.type.modifier", { fg = p.keyword, bold = true })
 hi("@lsp.mod.deprecated", { strikethrough = true })
 
--- ── LSP Diagnostics ───────────────────────────────────────────────────────────
 hi("DiagnosticError", { fg = "#7a5555" })
 hi("DiagnosticWarn", { fg = "#6a6450" })
 hi("DiagnosticInfo", { fg = p.fg_mute })
@@ -287,7 +288,6 @@ hi("DiagnosticSignWarn", { fg = "#6a6450", bg = p.bg })
 hi("DiagnosticSignInfo", { fg = p.fg_mute, bg = p.bg })
 hi("DiagnosticSignHint", { fg = p.fg_dim, bg = p.bg })
 
--- ── LSP UI ────────────────────────────────────────────────────────────────────
 hi("LspReferenceText", { bg = p.bg_select })
 hi("LspReferenceRead", { bg = p.bg_select })
 hi("LspReferenceWrite", { bg = p.bg_select, bold = true })
@@ -295,7 +295,6 @@ hi("LspInlayHint", { fg = p.fg_dim, bg = p.bg_subtle, italic = true })
 hi("LspCodeLens", { fg = p.fg_dim, italic = true })
 hi("LspSignatureActiveParameter", { fg = p.fg_base, bold = true, underline = true })
 
--- ── Telescope ─────────────────────────────────────────────────────────────────
 hi("TelescopeNormal", { fg = p.fg_base, bg = p.bg_subtle })
 hi("TelescopeBorder", { fg = p.border, bg = p.bg_subtle })
 hi("TelescopeTitle", { fg = p.fg_mute, bg = p.bg_subtle })
@@ -312,7 +311,6 @@ hi("TelescopePreviewNormal", { fg = p.fg_base, bg = p.bg })
 hi("TelescopePreviewBorder", { fg = p.border, bg = p.bg })
 hi("TelescopePreviewTitle", { fg = p.fg_mute, bg = p.bg })
 
--- ── nvim-tree / neo-tree ──────────────────────────────────────────────────────
 hi("NvimTreeNormal", { fg = p.fg_base, bg = p.bg_subtle })
 hi("NvimTreeRootFolder", { fg = p.fg_mute, bold = true })
 hi("NvimTreeFolderName", { fg = p.fg_base })
@@ -326,7 +324,6 @@ hi("NvimTreeGitDirty", { fg = "#6a7d96" })
 hi("NvimTreeGitNew", { fg = "#6a8c66" })
 hi("NvimTreeGitDeleted", { fg = "#8c6666" })
 
--- ── gitsigns ──────────────────────────────────────────────────────────────────
 hi("GitSignsAdd", { fg = "#4a6a46", bg = p.bg })
 hi("GitSignsChange", { fg = "#4a5f78", bg = p.bg })
 hi("GitSignsDelete", { fg = "#6a4646", bg = p.bg })
@@ -337,7 +334,6 @@ hi("GitSignsAddLn", { bg = "#1a2218" })
 hi("GitSignsChangeLn", { bg = "#1a1f28" })
 hi("GitSignsDeleteLn", { bg = "#221818" })
 
--- ── which-key ─────────────────────────────────────────────────────────────────
 hi("WhichKey", { fg = p.fg_base })
 hi("WhichKeyDesc", { fg = p.fg_mute })
 hi("WhichKeyGroup", { fg = p.keyword })
@@ -345,43 +341,14 @@ hi("WhichKeySeparator", { fg = p.fg_dim })
 hi("WhichKeyBorder", { fg = p.border })
 hi("WhichKeyNormal", { bg = p.bg_subtle })
 
--- ── indent-blankline ──────────────────────────────────────────────────────────
 hi("IblIndent", { fg = p.fg_dim })
 hi("IblScope", { fg = p.border })
 hi("IndentBlanklineChar", { fg = p.fg_dim })
 hi("IndentBlanklineContextChar", { fg = p.border })
 
--- ── nvim-cmp ──────────────────────────────────────────────────────────────────
 hi("CmpItemAbbr", { fg = p.fg_base })
 hi("CmpItemAbbrMatch", { fg = p.fg_bright, bold = true })
 hi("CmpItemAbbrMatchFuzzy", { fg = p.fg_bright, bold = true })
 hi("CmpItemAbbrDeprecated", { fg = p.fg_dim, strikethrough = true })
 hi("CmpItemMenu", { fg = p.fg_dim, italic = true })
 hi("CmpItemKind", { fg = p.fg_mute })
-
--- ── Lualine Integration ───────────────────────────────────────────────────────
--- Muted stone palette: blends completely into the editor frame to preserve focus.
-package.loaded["lualine.themes.monolith"] = {
-	normal = {
-		a = { fg = p.fg_base, bg = p.bg_select, bold = true },
-		b = { fg = p.fg_mute, bg = p.bg_subtle },
-		c = { fg = p.fg_dim, bg = p.bg_subtle },
-	},
-	insert = {
-		a = { fg = p.fg_bright, bg = p.bg_select, bold = true },
-		b = { fg = p.fg_mute, bg = p.bg_subtle },
-	},
-	visual = {
-		a = { fg = p.comment, bg = p.bg_select, bold = true },
-		b = { fg = p.fg_mute, bg = p.bg_subtle },
-	},
-	replace = {
-		a = { fg = p.fg_bright, bg = p.bg_select, bold = true },
-		b = { fg = p.fg_mute, bg = p.bg_subtle },
-	},
-	inactive = {
-		a = { fg = p.fg_dim, bg = p.bg_subtle },
-		b = { fg = p.fg_dim, bg = p.bg_subtle },
-		c = { fg = p.fg_dim, bg = p.bg_subtle },
-	},
-}

@@ -74,10 +74,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		-- map("<leader>lf", vim.lsp.buf.format, "Format")
 		map("<leader>lf", "<cmd>Format<cr>", "Format")
 		map("<leader>v", "<cmd>vsplit | lua vim.lsp.buf.definition()<cr>", "Goto Definition in Vertical Split")
-
 	end,
 })
-
 
 -- Abbreviations
 vim.cmd([[iabbrev @@ guzjos07@gmail.com]])
@@ -130,3 +128,34 @@ vim.api.nvim_create_autocmd("FileType", {
 		vim.treesitter.start()
 	end,
 })
+
+-- Start in insert mode in terminal mode
+vim.cmd([[autocmd TermOpen term://* startinsert]])
+
+-- vim.api.nvim_create_autocmd("BufNewFile", {
+-- 	pattern = "*.c",
+-- 	callback = function()
+-- 		vim.cmd("0r " .. vim.fn.stdpath("config") .. "/templates/skel.c")
+-- 		vim.cmd("$delete _")
+-- 		vim.cmd("normal! 4G")
+-- 	end,
+-- })
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "c",
+	callback = function()
+		vim.opt_local.makeprg = "gcc -Wall %:S -o /tmp/a.out && /tmp/a.out; rm -f /tmp/a.out"
+	end,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "c",
+	callback = function(args)
+		vim.keymap.set("n", "<leader>r", function()
+			vim.cmd("write")
+			vim.cmd("split | terminal gcc -Wall " .. vim.fn.shellescape(vim.fn.expand("%")) .. " -o /tmp/a.out && /tmp/a.out; rm -f /tmp/a.out")
+			vim.cmd("startinsert")
+		end, { buffer = args.buf, desc = "Compile and run C file" })
+	end,
+})
+
